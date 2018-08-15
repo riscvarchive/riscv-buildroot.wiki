@@ -1,4 +1,4 @@
-Welcome to the RISC-V Buildroot Wiki
+# Welcome to the riscv-buildroot wiki
 
 The Master branch is a snapshot of the main Buildroot repository. All riscv updates are being added to the riscv-start branch.
 
