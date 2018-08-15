@@ -2,6 +2,11 @@ Welcome to the RISC-V Buildroot Wiki
 
 The Master branch is a snapshot of the main Buildroot repository. All riscv updates are being added to the riscv-start branch.
 
+[Building](#building)  
+[Changes](#changes)  
+[TODO](#todo)  
+
+## Building
 To build a riscv64 toolchain, kernel and root filesystem:
 
 Get the repository
@@ -28,3 +33,13 @@ Build the system
     make
 
 The kernel image and root filesystem can then be found in output/images/.
+
+## Changes
+15th August 2018
+- Added basic riscv64 support for configuration and building of a system using a Buildroot generated glibc cross toolchain.
+- Added riscv32 configuration support ready for future implementation.
+
+## TODO
+
+1. Allow for configuration of custom kernel header sources so that a riscv64 toolchain can be built against the headers from the riscv-linux repository without having to build a kernel.
+2. Integrate the Berkeley Boot Loader (bbl) for kernel image generation.
