@@ -44,5 +44,4 @@ The kernel image and root filesystem can then be found in output/images/.
 
 ## TODO
 
-1. Allow for configuration of custom kernel header sources so that a riscv64 toolchain can be built against the headers from the riscv-linux repository without having to build a kernel.
-2. Integrate the Berkeley Boot Loader (bbl) for kernel image generation.
+1. Integrate the Berkeley Boot Loader (bbl) for kernel image generation.
