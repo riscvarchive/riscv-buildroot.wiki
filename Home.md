@@ -37,6 +37,7 @@ The kernel image and root filesystem can then be found in output/images/.
 ## Changes
 21st August 2018
 - Allow toolchains to be built against custom kernel headers. This allows toolchains to built against custom kernel headers without building a full kernel (particularly useful for RISCV toolchain builds where updated kernel headers may not have made it into the mainline kernel yet).
+
 15th August 2018
 - Added basic riscv64 support for configuration and building of a system using a Buildroot generated glibc cross toolchain.
 - Added riscv32 configuration support ready for future implementation.
