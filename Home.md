@@ -17,24 +17,27 @@ Get the repository
 
 Configure Buildroot
 
-    make menuconfig
+    make qemu_riscv64_virt_defconfig
 
-Set the following configuration options:
-* Target options -> Target Architecture -> RISCV64
-* Kernel -> Kernel version -> Custom Git repository
-* Kernel -> URL of custom repository -> https://github.com/riscv/riscv-linux.git
-* Kernel -> Custom repository version -> riscv-linux-4.15
-* Kernel -> Kernel configuration -> Use the architecture default configuration
-* Toolchain -> Kernel Headers -> Same as kernel being built
-* Toolchain -> Custom kernel headers series -> 4.15.x
+Configure any additional packages or settings
+
+    make menuconfig
 
 Build the system
 
     make
 
-The kernel image and root filesystem can then be found in output/images/.
+The kernel image and root filesystem can then be found in output/images/. The kernel vmlinux file is automatically combined with the bootloader to produce a 'bbl' file.
+
+Boot with QEMU
+
+    qemu-system-riscv64 -M virt -kernel output/images/bbl -append "root=/dev/vda ro console=ttyS0" -drive file=output/images/rootfs.ext2,format=raw,id=hd0 -device virtio-blk-device,drive=hd0 -netdev user,id=net0 -device virtio-net-device,netdev=net0 -nographic
 
 ## Changes
+12th September 2018
+- Added new patches and updated existing RISC-V support to reflect the patches that have been submitted to the Buildroot mailing list.
+- Changes include a) removal of riscv32 configuration framework as it cannot currently be tested, b) inclusion of the Berkeley Boot Loader (BBL) and c) addition of a default config for building a qemu-bootable system.
+
 21st August 2018
 - Allow toolchains to be built against custom kernel headers. This allows toolchains to built against custom kernel headers without building a full kernel (particularly useful for RISCV toolchain builds where updated kernel headers may not have made it into the mainline kernel yet).
 
@@ -43,5 +46,4 @@ The kernel image and root filesystem can then be found in output/images/.
 - Added riscv32 configuration support ready for future implementation.
 
 ## TODO
-
-1. Integrate the Berkeley Boot Loader (bbl) for kernel image generation.
+Nothing planned at present.
