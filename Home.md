@@ -36,6 +36,7 @@ Boot with QEMU
 ## Changes
 25th September 2018
 - All changes up to this point have now been committed to the official Buildroot repository.
+
 12th September 2018
 - Added new patches and updated existing RISC-V support to reflect the patches that have been submitted to the Buildroot mailing list.
 - Changes include a) removal of riscv32 configuration framework as it cannot currently be tested, b) inclusion of the Berkeley Boot Loader (BBL) and c) addition of a default config for building a qemu-bootable system.
